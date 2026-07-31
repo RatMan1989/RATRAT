@@ -1,0 +1,72 @@
+/* Base styles for the entire page */
+body {
+    background-color: #000000; /* Sets the background to pure black */
+    color: #D6B4FC;           /* Sets the text to a bright, light purple */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Centers the content nicely on the screen */
+.content-wrapper {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(214, 180, 252, 0.5); /* Gives the heading a subtle purple glow */
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Styling for our navigation links */
+.nav-links a {
+    color: #B388FF; /* Slightly deeper light purple for links */
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: 2px solid #B388FF;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+/* Hover effect for links */
+.nav-links a:hover {
+    background-color: #B388FF;
+    color: #000000;
+    box-shadow: 0 0 15px #B388FF;
+}
+
+/* The Swirling Transition Overlay */
+.swirl-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, #B388FF, #7C4DFF, #000000);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    z-index: 9999;
+    pointer-events: none; /* Allows clicks to pass through when not active */
+    transition: width 0.8s ease-in-out, height 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+/* Active class triggered by JavaScript to make it grow and spin */
+.swirl-overlay.active {
+    width: 300vw;
+    height: 300vw;
+    transform: translate(-50%, -50%) rotate(720deg);
+}
